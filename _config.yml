@@ -1,0 +1,18 @@
+title: Lei Bai
+timezone: Asia/Shanghai
+markdown: kramdown
+kramdown:
+  input: GFM
+permalink: /blog/:year/:month/:day/:title/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      lang: zh-CN
+exclude:
+  - _tools
+  - README.md
+  - blog/index.html
+  - blog/*.md

@@ -1,0 +1,19 @@
+---
+layout: blog
+---
+<article>
+  <div class="post-heading">
+    <a href="{{ '/blog/' | relative_url }}">← All posts</a>
+    <h1>{{ page.title | escape }}</h1>
+    <div class="meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
+      {% for tag in page.tags %}<span>#{{ tag | escape }}</span>{% endfor %}
+      <span data-reads hidden></span>
+    </div>
+  </div>
+  <div class="prose">{{ content }}</div>
+</article>
+<nav class="siblings" aria-label="More posts">
+  {% if page.previous %}<a rel="prev" href="{{ page.previous.url | relative_url }}">← {{ page.previous.title | escape }}</a>{% endif %}
+  {% if page.next %}<a rel="next" href="{{ page.next.url | relative_url }}">{{ page.next.title | escape }} →</a>{% endif %}
+</nav>

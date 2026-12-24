@@ -1,0 +1,38 @@
+.blog-content { min-width: 0; }
+.blog-content article { max-width: 52rem; }
+.blog-content h1 { margin: 0 0 .45em; font-size: clamp(1.65rem, 3.5vw, 2.1rem); }
+.blog-content h2 { border: 0; padding: 0; }
+.blog-content .posts a, .siblings a { text-decoration: none; }
+.blog-content a:hover { text-decoration: underline; }
+.meta, .siblings, .local-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+}
+.meta { color: #607080; font-size: .94rem; font-variant-numeric: tabular-nums; }
+.intro, .empty { color: #607080; }
+.posts, .empty { margin: 1.25rem 0 0; list-style: none; padding: 0; }
+.posts li, .empty, .siblings { border-top: 1px solid var(--line); padding: 1.4rem 0; margin: 0; }
+.posts h2 { font-size: 1.35rem; margin: .4rem 0; }
+.blog-content article h1 { margin-top: .7em; }
+.local-tools { border-top: 1px solid var(--line); color: #607080; padding-top: 1rem; font-size: .94rem; }
+.local-tools button { padding: 0; border: 0; background: none; font: inherit; color: var(--link); cursor: pointer; text-decoration: underline; }
+.prose { margin-block: 2.2rem; font-size: 1.08rem; line-height: 1.85; }
+.prose :is(p, ul, ol, pre, table, figure) { margin: 1.2em 0; }
+.prose :is(h2, h3, h4) { margin: 1.7em 0 .6em; }
+.prose :is(img, video) { display: block; max-width: 100%; height: auto; margin: 1rem auto; }
+.prose blockquote { border-left: 3px solid var(--link); color: #607080; margin: 1em 0; padding-left: 1em; }
+.prose code { background: #f4f6f9; padding: .1em .3em; font-size: .9em; }
+.prose pre { background: #f4f6f9; padding: 1em; overflow-x: auto; line-height: 1.5; }
+.prose pre code { padding: 0; }
+.prose table { display: block; overflow: auto; border-collapse: collapse; }
+.prose th, .prose td { padding: .4em .75em; border: 1px solid var(--line); }
+.siblings { justify-content: space-between; }
+.siblings a { max-width: 46%; }
+.siblings [rel=next] { margin-left: auto; text-align: right; }
+@media (max-width: 480px) {
+  .prose { font-size: 1rem; }
+  .meta { gap: .4rem .85rem; }
+  .siblings a { max-width: 100%; }
+}

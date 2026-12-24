@@ -10,8 +10,9 @@
   <meta property="og:image" content="https://leibai.site/img/profile.jpg?v=a448b165">
   <link rel="icon" href="img/profile.webp?v=a448b165">
   <link rel="stylesheet" href="vendor/fontawesome-free/css/all.min.css">
-  <link rel="stylesheet" href="css/home.css">
-  <script defer src="js/home.js"></script>
+  <link rel="stylesheet" href="css/home.css?v=pages1">
+  <script defer src="js/home.js?v=pages2"></script>
+  <script defer src="js/visitors.js?v=2"></script>
 </head>
 <body id="page-top">
   <header>
@@ -19,13 +20,12 @@
       <a class="home" href="#about-me">Homepage</a>
       <button hidden aria-expanded="false" aria-controls="sections">Menu <i class="fas fa-bars" aria-hidden="true"></i></button>
       <div id="sections">
-        <a href="#about-me">About Me</a>
-        <a href="#news">News</a>
-        <a href="#publications">Publications</a>
-        <a href="#honors-and-awards">Honors and Awards</a>
-        <a href="#services">Professional Services</a>
-        <a href="#invited-talks">Invited Talks</a>
-        <a href="#media">Media</a>
+        <a aria-current="page" href="#about-me">About Me</a>
+        <a href="publications.html">Publications</a>
+        <a href="honors-and-awards.html">Honors and Awards</a>
+        <a href="professional-activities.html">Professional Activities</a>
+        <a href="media.html">Media</a>
+        <a href="blog/index.html">Blog</a>
       </div>
     </nav>
   </header>
@@ -44,21 +44,19 @@
         <li><a href="https://scholar.google.com.au/citations?user=sakOO04AAAAJ&amp;hl=en" title="Google Scholar"><i class="fas fa-graduation-cap fa-fw" aria-hidden="true"></i> <span>Google Scholar</span></a></li>
         <li><a href="https://github.com/LeiBAI" title="GitHub"><i class="fab fa-github fa-fw" aria-hidden="true"></i> <span>GitHub</span></a></li>
         <li><a href="https://www.linkedin.com/in/lei-bai-641370153/" title="LinkedIn"><i class="fab fa-linkedin fa-fw" aria-hidden="true"></i> <span>LinkedIn</span></a></li>
-        <li><a href="https://www.researchgate.net/profile/Lei_Bai8" title="ResearchGate"><i class="fab fa-researchgate fa-fw" aria-hidden="true"></i> <span>ResearchGate</span></a></li>
       </ul>
+      <div class="visits" data-visits role="status">Visitors · Views</div>
     </aside>
 
     <div class="content">
       <section aria-label="About me">
         <p>I am Lei Bai, a Research Scientist at <a href="https://www.shlab.org.cn/">Shanghai AI Laboratory</a>, where I lead the <strong>AI for Science Group</strong>. My research focuses on foundation models and multi-agent systems for autonomous scientific discovery, from proposing hypotheses to running experiments and evaluating results.</p>
         <p>Previously, I was a Postdoctoral Research Fellow at the University of Sydney, working with Prof. <a href="https://wlouyang.github.io/">Wanli Ouyang</a>. I received my PhD in Computer Science from the University of New South Wales, supervised by Prof. <a href="https://www.linayao.com/">Lina Yao</a> and Prof. <a href="https://salilkanhere.net/">Salil Kanhere</a>.</p>
-        <p>I serve as an Area Chair for NeurIPS and an Associate Editor for <em>Pattern Recognition</em> and the <em>IEEE Open Journal of the Computer Society</em>. I also <a href="#services">review for conferences and journals</a> in machine learning and computer vision.</p>
+        <p>I serve as an Area Chair for NeurIPS and an Associate Editor for <em>Pattern Recognition</em> and the <em>IEEE Open Journal of the Computer Society</em>. I also <a href="professional-activities.html#services">review for conferences and journals</a> in machine learning and computer vision.</p>
         <p>My honors include the <a href="https://research.google/outreach/phd-fellowship/recipients/?category=2020">2020 Google PhD Fellowship</a>, the <a href="https://www.unsw.edu.au/news/2021/01/lei-bai-hdr-excellence/">2020 UNSW Engineering Excellence Award</a>, the 2021 Dean’s Award for Outstanding PhD Theses and the <a href="https://inf.news/ne/tech/219c42176bc5c9a8b14e2c25a6d0cab6.html">2022 WAIC Yunfan Award</a>.</p>
         <p>If you are interested in a <strong>research scientist, research engineer or PhD position</strong> at the lab, please email me at <a href="mailto:baisanshi@gmail.com">baisanshi@gmail.com</a>.</p>
-      </section>
 
-      <section id="news">
-        <h2><span aria-hidden="true">🔥</span> News</h2>
+        <h2 id="news"><span aria-hidden="true">🔥</span> News</h2>
         <ul>
           <li>Four papers were accepted at <strong>ICCV 2025</strong>.</li>
           <li>Two papers were accepted at <strong>ACL 2025</strong>.</li>
@@ -87,286 +85,6 @@
             <li>Three papers were accepted to AAAI 2024.</li>
           </ul>
         </details>
-      </section>
-
-      <section id="publications">
-        <h2><span aria-hidden="true">📝</span> Publications</h2>
-        <h3>Selected Papers</h3>
-        <article>
-          <a class="figure" href="https://arxiv.org/html/2505.22634v1">
-            <img src="img/labutopia.webp" alt="LabUtopia simulated laboratories, chemical reactions and robot tasks" width="920" height="524">
-            <span>NeurIPS 2025</span>
-          </a>
-          <div>
-            <h4><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/313d6659e6532e6ba192dfb910d4261e-Abstract-Datasets_and_Benchmarks_Track.html">LabUtopia: High-Fidelity Simulation and Hierarchical Benchmark for Scientific Embodied Agents</a></h4>
-            <p>Rui Li, Zixuan Hu, Wenxi Qu, Jinouwen Zhang, Zhenfei Yin, Sha Zhang, Xuantuo Huang, Hanqing Wang, Tai Wang, Jiangmiao Pang, Wanli Ouyang, <strong>Lei Bai</strong>, Wangmeng Zuo, Ling-Yu Duan, Dongzhan Zhou, Shixiang Tang</p>
-            <p class="resources"><a href="https://rui-li023.github.io/labutopia-site/">Project</a> · <a href="https://arxiv.org/abs/2505.22634">arXiv</a> · <a href="https://github.com/Rui-li023/LabUtopia">Code</a></p>
-            <p>LabUtopia tests how robots handle laboratory work, from picking up a beaker to carrying out a sequence of steps in a simulated experiment.</p>
-          </div>
-        </article>
-        <article>
-          <a class="figure" href="https://arxiv.org/html/2505.16938v1">
-            <img src="img/novelseek.webp" alt="NovelSeek workflow and examples of twelve research tasks" width="920" height="1056" loading="lazy">
-            <span>arXiv 2025</span>
-          </a>
-          <div>
-            <h4><a href="https://arxiv.org/abs/2505.16938">NovelSeek: When Agent Becomes the Scientist – Building Closed-Loop System from Hypothesis to Verification</a></h4>
-            <p>NovelSeek Team, Bo Zhang, Shiyang Feng, Xiangchao Yan, Jiakang Yuan, Zhiyin Yu, Xiaohan He, Songtao Huang, Shaowei Hou, Zheng Nie, Zhilong Wang, Jinyao Liu, Runmin Ma, Tianshuo Peng, Peng Ye, Dongzhan Zhou, Shufei Zhang, Xiaosong Wang, Yilan Zhang, Meng Li, Zhongying Tu, Xiangyu Yue, Wangli Ouyang, Bowen Zhou, <strong>Lei Bai</strong></p>
-            <p class="resources"><a href="https://alpha-innovator.github.io/InternAgent-project-page/">Project (InternAgent)</a> · <a href="https://github.com/Alpha-Innovator/InternAgent">Code</a></p>
-            <p>NovelSeek uses a team of AI agents to propose ideas, implement them in code and refine them after each experiment. We evaluated it on 12 tasks, including predicting reaction yields and classifying 3D point clouds.</p>
-          </div>
-        </article>
-        <nav class="papers-nav" aria-label="Publication categories">
-          <a href="#preprints">Preprints</a>
-          <a href="#conference-papers">Conference Papers</a>
-          <a href="#journal-papers">Journal Papers</a>
-        </nav>
-        <p class="note"><sup>+</sup> Equal contribution &nbsp; <sup>*</sup> Corresponding author</p>
-
-        <h3 id="preprints">Preprints</h3>
-        <ul class="papers">
-          <li><span class="venue">arXiv 2025</span> <a href="https://arxiv.org/abs/2506.10521">Scientists' First Exam: Probing Cognitive Abilities of MLLM via Perception, Understanding, and Reasoning</a> <span class="authors">— Zhou et al.</span></li>
-          <li><span class="venue">bioRxiv 2025</span> <a href="https://www.biorxiv.org/content/10.1101/2025.06.03.657658v2">OriGene: A Self-Evolving Virtual Disease Biologist Automating Therapeutic Target Discovery</a> <span class="authors">— Zhang et al.</span></li>
-          <li><span class="venue">arXiv 2025</span> <a href="https://arxiv.org/abs/2505.23723">ML-Agent: Reinforcing LLM agents for autonomous machine learning engineering</a> <span class="authors">— Liu et al.</span></li>
-          <li><span class="venue">arXiv 2025</span> <a href="https://arxiv.org/abs/2505.22634">LabUtopia: High-Fidelity Simulation and Hierarchical Benchmark for Scientific Embodied Agents</a> <span class="authors">— Li et al.</span></li>
-          <li><span class="venue">arXiv 2025</span> <a href="https://arxiv.org/abs/2505.22617">The entropy mechanism of reinforcement learning for reasoning language models</a> <span class="authors">— Cui et al.</span></li>
-          <li><span class="venue">arXiv 2025</span> <a href="https://arxiv.org/abs/2505.21327">MME-Reasoning: A Comprehensive Benchmark for Logical Reasoning in MLLMs</a> <span class="authors">— Yuan et al.</span></li>
-          <li><span class="venue">arXiv 2025</span> <a href="https://arxiv.org/abs/2505.19797">The Avengers: A Simple Recipe for Uniting Smaller Language Models to Challenge Proprietary Giants</a> <span class="authors">— Zhang et al.</span></li>
-          <li><span class="venue">arXiv 2025</span> <a href="https://arxiv.org/abs/2505.16938">NovelSeek: When Agent Becomes the Scientist – Building Closed-Loop System from Hypothesis to Verification</a> <span class="authors">— Zhang et al.</span></li>
-          <li><span class="venue">arXiv 2025</span> <a href="https://arxiv.org/abs/2506.09049">VIKI-R: Coordinating embodied multi-agent cooperation via reinforcement learning</a> <span class="authors">— Kang et al.</span></li>
-          <li><span class="venue">arXiv 2025</span> <a href="https://arxiv.org/abs/2502.07373">EvoFlow: Evolving Diverse Agentic Workflows On The Fly</a> <span class="authors">— Zhang et al.</span></li>
-          <li><span class="venue">arXiv 2024</span> <a href="https://arxiv.org/abs/2412.05983">Chimera: Improving generalist model with domain-specific experts</a> <span class="authors">— Peng et al.</span></li>
-          <li><span class="venue">arXiv 2024</span> <a href="https://arxiv.org/abs/2405.15412v1">ORCA: A Global Ocean Emulator for Multi-year to Decadal Predictions</a> <span class="authors">— Z Guo, P Lyu, F Ling, JJ Luo, N Boers, W Ouyang, <strong>L Bai</strong></span></li>
-          <li><span class="venue">arXiv 2024</span> <a href="https://arxiv.org/abs/2402.00059">FengWu-GHR: Learning the Kilometer-scale Medium-range Global Weather Forecasting</a> <span class="authors">— Tao Han, Song Guo, Fenghua Ling, Kang Chen, Junchao Gong, Jingjia Luo, Junxia Gu, Kan Dai, Wanli Ouyang, <strong>Lei Bai</strong><sup>*</sup></span></li>
-        </ul>
-
-        <h3 id="conference-papers">Conference Papers</h3>
-        <ul class="papers">
-          <li><span class="venue">ICCV 2025</span> <a href="https://arxiv.org/abs/2503.16408">RoboFactory: Exploring Embodied Agent Collaboration with Compositional Constraints</a> <span class="authors">— Yiran Qin, Li Kang, Xiufeng Song, Zhenfei Yin, Xiaohong Liu, Xihui Liu, Ruimao Zhang, <strong>Lei Bai</strong></span></li>
-          <li><span class="venue">ICCV 2025</span> <a href="https://arxiv.org/abs/2509.10441">InfGen: A Resolution-Agnostic Paradigm for Scalable Image Synthesis</a> <span class="authors">— Han et al.</span></li>
-          <li><span class="venue">ICCV 2025</span> <a href="https://arxiv.org/abs/2503.23368">Towards Physically Plausible Video Generation via VLM Planning</a> <span class="authors">— Yang et al.</span></li>
-          <li><span class="venue">ICCV 2025</span> <a href="https://openaccess.thecvf.com/content/ICCV2025/papers/Chen_VA-MoE_Variables-Adaptive_Mixture_of_Experts_for_Incremental_Weather_Forecasting_ICCV_2025_paper.pdf">VA-MoE: Variables-Adaptive Mixture of Experts for Incremental Weather Forecasting</a> <span class="authors">— Chen et al.</span></li>
-          <li><span class="venue">ICML 2025 (Oral)</span> <a href="https://arxiv.org/abs/2502.04180">Multi-agent Architecture Search via Agentic Supernet</a> <span class="authors">— Zhang et al.</span></li>
-          <li><span class="venue">ICML 2025</span> <a href="https://arxiv.org/abs/2410.18072">WorldSimBench: Towards Video Generation Models as World Simulators</a> <span class="authors">— Qin et al.</span></li>
-          <li><span class="venue">ACL 2025 (main)</span> <a href="https://aclanthology.org/2025.acl-long.609/">SurveyForge: On the Outline Heuristics, Memory-Driven Generation, and Multi-dimensional Evaluation for Automated Survey Writing</a> <span class="authors">— Yan et al.</span></li>
-          <li><span class="venue">ACL 2025 (main)</span> <a href="https://aclanthology.org/2025.acl-long.1056/">Dolphin: Moving Towards Closed-loop Auto-research through Thinking, Practice, and Feedback</a> <span class="authors">— Yuan et al.</span></li>
-          <li><span class="venue">NeurIPS 2024</span> <a href="https://arxiv.org/pdf/2405.13796">Generalizing Weather Forecast to Fine-grained Temporal Scales via Physics-AI Hybrid Modeling</a> <span class="authors">— Wanghan Xu, Fenghua Ling, Wenlong Zhang, Tao Han, Hao Chen, Wanli Ouyang, <strong>Lei Bai</strong><sup>*</sup></span></li>
-          <li><span class="venue">NeurIPS 2024</span> <a href="https://arxiv.org/abs/2312.12462">Towards an End-to-End Artificial Intelligence Driven Global Weather Forecasting System</a> <span class="authors">— Kun Chen, <strong>Lei Bai</strong><sup>*</sup>, Fenghua Ling, Peng Ye, Tao Chen<sup>*</sup>, Kang Chen, Tao Han, Wanli Ouyang</span></li>
-          <li><span class="venue">NeurIPS 2024</span> On Learning Multi-Modal Forgery Representation for Diffusion Generated Video Detection <span class="authors">— Xiufeng Song, Xiaohong Liu, Xiao Guo, Jiache Zhang, Qirui Li, <strong>Lei Bai</strong>, Xiaoming Liu, Guangtao Zhai</span></li>
-          <li><span class="venue">ECCV 2024</span> <a href="https://arxiv.org/abs/2407.08418">PredBench: Benchmarking Spatio-Temporal Prediction across Diverse Disciplines</a> <span class="authors">— Zidong Wang, Zeyu Lu, Di Huang, Tong He, Xihui Liu, Wanli Ouyang, <strong>Lei Bai</strong><sup>*</sup></span></li>
-          <li><span class="venue">ICML 2024 (spotlight)</span> <a href="https://arxiv.org/abs/2402.12376">FiT: Flexible Vision Transformer for Diffusion Model</a> <span class="authors">— Zeyu Lu, Zidong Wang, Di Huang, Chengyue Wu, Xihui Liu, Wanli Ouyang, <strong>Lei Bai</strong><sup>*</sup></span></li>
-          <li><span class="venue">ICML 2024</span> <a href="https://arxiv.org/pdf/2402.04290">CasCast: Skillful High-resolution Precipitation Nowcasting via Cascaded Modelling</a> <span class="authors">— Junchao Gong, <strong>Lei Bai</strong><sup>*</sup>, Peng Ye, Wanghan Xu, Na Liu, Jianhua Dai, Xiaokang Yang, Wanli Ouyang</span></li>
-          <li><span class="venue">ICML 2024</span> <a href="https://arxiv.org/abs/2312.12455">FENGWU-4DVAR: COUPLING THE DATA-DRIVEN WEATHER FORECASTING MODEL WITH 4D VARIATIONAL ASSIMILATION</a> <span class="authors">— Yi Xiao, <strong>Lei Bai</strong><sup>*</sup>, Wei Xue<sup>*</sup>, Kang Chen, Tao Han, Xiangjun Tian, Wanli Ouyang</span></li>
-          <li><span class="venue">AISTATS 2024</span> Non-Neighbors Also Matter to Kriging: A New Contrastive-Prototypical Learning <span class="authors">— Zhishuai Li, Yunhao Nie, Ziyue Li, <strong>Lei Bai</strong>, Yisheng Lv, Rui Zhao</span></li>
-          <li><span class="venue">AAAI 2024</span> Towards Streaming Spatial-Temporal Graph Learning: A Decoupled Perspective <span class="authors">— Binwu Wang, Pengkun Wang, Yudong Zhang, Xu Wang, Zhengyang Zhou, <strong>Lei Bai</strong><sup>*</sup>, Yang Wang<sup>*</sup></span></li>
-          <li><span class="venue">AAAI 2024</span> Autoregressive Omni-Aware Outpainting for Open-Vocabulary 360-Degree Image Generation <span class="authors">— Zhuqiang Lu, Kun Hu, Chaoyue Wang, <strong>Lei Bai</strong>, Zhiyong Wang</span></li>
-          <li><span class="venue">AAAI 2024</span> MotionGPT: Finetuned LLMs are General-Purpose Motion Generators <span class="authors">— Yaqi Zhang, Di Huang, Bin Liu, Shixiang, Yan Lu, Lu Chen, <strong>Lei Bai</strong>, Qi Chu, Nenghai Yu, Wanli Ouyang</span></li>
-          <li><span class="venue">WACV 2024</span> Hierarchical Diffusion Autoencoders with Disentangled Representations <span class="authors">— Zeyu Lu, Chengyue Wu, Xinyuan Chen, Yaohui Wang, <strong>Lei Bai</strong>, Yu Qiao, Xihui Liu</span></li>
-          <li><span class="venue">NeurIPS 2023</span> Seeing is not always believing: A Quantitative Study on Human Perception of AI-Generated Images <span class="authors">— Zeyu Lu<sup>+</sup>, Di Huang<sup>+</sup>, <strong>Lei Bai</strong><sup>+</sup>, Xihui Liu, Jingjing Qu, Wanli Ouyang</span></li>
-          <li><span class="venue">NeurIPS 2023</span> LargeST: A Benchmark Dataset for Large-Scale Traffic Forecasting <span class="authors">— Xu Liu, Yutong Xia, Yuxuan Liang, Junfeng Hu, Yiwei Wang, <strong>Lei Bai</strong>, Chao Huang, Zhenguang Liu, Bryan Hooi, Roger Zimmermann</span></li>
-          <li><span class="venue">NeurIPS 2023</span> MotionGPT: Finetuned LLMs are General-Purpose Motion Generators <span class="authors">— Yaqi Zhang, Di Huang, Bin Liu, Shixiang Tang, Yan Lu, Lu Chen, <strong>Lei Bai</strong>, Qi Chu, Nenghai Yu, Wanli Ouyang</span></li>
-          <li><span class="venue">KDD 2023</span> Pattern Expansion and Consolidation on Evolving Graphs for Continual Traffic Prediction <span class="authors">— Binwu Wang, Yudong Zhang, Xu Wang, Pengkun Wang, Zhengyang Zhou, <strong>Lei Bai</strong><sup>*</sup>, Yang Wang<sup>*</sup></span></li>
-          <li><span class="venue">KDD 2023</span> MM-DAG: Multi-task DAG Learning for Multi-modal Data--with Application for Traffic Congestion Analysis <span class="authors">— Tian Lan, Ziyue Li, Zhishuai Li, <strong>Lei Bai</strong>, Man Li, Fugee Tsung, Wolfgang Ketter, Rui Zhao, Chen Zhang</span></li>
-          <li><span class="venue">ICCV 2023</span> STEERER: Resolving Scale Variations for Counting and Localization via Selective Inheritance Learning <span class="authors">— Tao Han, <strong>Lei Bai</strong>, Lingbo Liu, Wanli Ouyang</span></li>
-          <li><span class="venue">CVPR 2023</span> FEND: A Future Enhanced Distribution-Aware Contrastive Learning Framework For Long-tail Trajectory Prediction <span class="authors">— Yuning Wang, Pu Zhang, <strong>Lei Bai</strong>, Jianru Xue</span></li>
-          <li><span class="venue">CVPR 2023</span> UniHCP: A Unified Model for Human-Centric Perceptions <span class="authors">— Yuanzheng Ci, Yizhou Wang, Meilin Chen, SHIXIANG TANG, <strong>Lei Bai</strong><sup>*</sup>, Feng Zhu, Rui Zhao, Fengwei Yu, Donglian Qi, Wanli Ouyang</span></li>
-          <li><span class="venue">CVPR 2023</span> HumanBench: Towards General Human-centric Perception with Projector Assisted Pretraining <span class="authors">— SHIXIANG TANG, Cheng Chen, Meilin Chen, Qingsong Xie, Yizhou Wang, Yuanzheng Ci, <strong>Lei Bai</strong><sup>*</sup>, Feng Zhu, Haiyang Yang, Li Yi, Rui Zhao, Wanli Ouyang</span></li>
-          <li><span class="venue">ICASSP 2023</span> Trust Your Partner's Friends: Hierarchical Cross-modal Contrastive Pre-training for Video-Text Retrieval <span class="authors">— Yuhan Xiang, Kaijian Liu, Shixiang Tang, <strong>Lei Bai</strong>, Feng Zhu, Rui Zhao, Xianming Lin</span></li>
-          <li><span class="venue">PESGM 2023</span> Low-Carbon Community Energy Management Incorporating Data-Driven User Segmentation <span class="authors">— Yinyan Liu, <strong>Lei Bai</strong>, Jin Ma</span></li>
-          <li><span class="venue">ICLR 2023</span> Cycle-consistent Masked AutoEncoder for Unsupervised Domain Generalization <span class="authors">— Haiyang Yang, SHIXIANG TANG, Xiaotong Li, Feng Zhu, Yizhou Wang, Meilin Chen, <strong>Lei Bai</strong>, Rui Zhao, Wanli Ouyang</span></li>
-          <li><span class="venue">ICLR 2023</span> GReTo: Remedying Dynamic Graph Topology-task Discordance via Target Homophily <span class="authors">— Zhengyang Zhou, Qihe huang, Gengyu Lin, Kuo Yang, <strong>Lei Bai</strong>, Yang Wang</span></li>
-          <li><span class="venue">DASFAA 2023</span> Long-tailed Time Series Classification via Feature Space Rebalancing <span class="authors">— Pengkun Wang, Xu Wang, Binwu Wang, Yudong Zhang, <strong>Lei Bai</strong><sup>*</sup>, Yang Wang<sup>*</sup></span></li>
-          <li><span class="venue">DASFAA 2023</span> A Knowledge-driven Memory System for Traffic Flow Prediction <span class="authors">— Binwu Wang, Yudong Zhang, Pengkun Wang, Xu Wang, <strong>Lei Bai</strong><sup>*</sup>, Yang Wang<sup>*</sup></span></li>
-          <li><span class="venue">AAAI 2023</span> Multi-Scale Control Signal-Aware Transformer for Motion Synthesis without Phase <span class="authors">— Lintao Wang, Kun Hu, <strong>Lei Bai</strong>, Yu Ding, Wanli Ouyang, Zhiyong Wang</span></li>
-          <li><span class="venue">NeurIPS 2022 (CORE A*)</span> Unsupervised Object Detection Pretraining with Joint Object Priors Generation and Detector Learning <span class="authors">— Yizhou Wang, Meilin Chen, Shixiang Tang, Feng Zhu, Haiyang Yang, <strong>Lei Bai</strong>, Rui Zhao, Yunfeng Yan, Donglian Qi, Wanli Ouyang</span></li>
-          <li><span class="venue">ICDM 2022 (CORE A*)</span> Countering Modal Redundancy and Heterogeneity: A Self-Correcting Multimodal Fusion <span class="authors">— Pengkun Wang, Xu Wang, Binwu Wang, Yudong Zhang, <strong>Lei Bai</strong>, and Yang Wang</span></li>
-          <li><span class="venue">CIKM 2022 (CORE A)</span> Jointly Contrastive Representation Learning on Road Network and Trajectory <span class="authors">— Zhenyu Mao, Ziyue Li, Dedong Li, <strong>Lei Bai</strong> and Rui Zhao</span></li>
-          <li><span class="venue">ECCV 2022 (CORE A*)</span> <a href="https://arxiv.org/abs/2203.05328">Backbone is All Your Need: A Simplified Architecture for Visual Object Tracking</a> <span class="authors">— Peixia Li, Boyu Chen, <strong>Lei Bai</strong><sup>*</sup>, Lei Qiao, Bo Li, Qiuhong Shen, Weihao Gan, Wei Wu, Wanli Ouyang</span></li>
-          <li><span class="venue">ECCV 2022 (CORE A*)</span> Unifying Vision Unsupervised Contrastive Learning from a Graph Perspective <span class="authors">— Shixiang Tang, Feng Zhu, <strong>Lei Bai</strong><sup>*</sup>, Rui Zhao, Chenyu Wang, Wanli Ouyang</span></li>
-          <li><span class="venue">ECCV 2022 (CORE A*)</span> Relative Contrastive Loss for Self-supervised Representation Learning <span class="authors">— Shixiang Tang, Feng Zhu, <strong>Lei Bai</strong><sup>*</sup>, Rui Zhao, Wanli Ouyang</span></li>
-          <li><span class="venue">ECCV 2022 (CORE A*)</span> Fast-MoCo: Boost Momentum-based Contrastive Learning with Combinatorial Patches <span class="authors">— Yuanzheng Ci, Chen Lin, <strong>Lei Bai</strong><sup>*</sup>, Wanli Ouyang</span></li>
-          <li><span class="venue">ECCV 2022 (CORE A*)</span> <a href="https://arxiv.org/abs/2205.04771">Domain Invariant Autoencoders for Self-supervised Learning from Multi-domains</a> <span class="authors">— Haiyang Yang, Meilin Chen, Yizhou Wang, Shixiang Tang, Feng Zhu, <strong>Lei Bai</strong><sup>*</sup>, Rui Zhao, Wanli Ouyang</span></li>
-          <li><span class="venue">CVPR 2022 (CORE A*)</span> <a href="https://openaccess.thecvf.com/content/CVPR2022/papers/Han_DR.VIC_Decomposition_and_Reasoning_for_Video_Individual_Counting_CVPR_2022_paper.pdf">DR.VIC: Decomposition and Reasoning for Video Individual Counting</a> <span class="authors">— Tao Han<sup>+</sup>, <strong>Lei Bai</strong><sup>+</sup>, Junyu Gao, Qi Wang, Wanli Ouyang</span></li>
-          <li><span class="venue">CVPR 2022 (CORE A*)</span> <a href="https://openaccess.thecvf.com/content/CVPR2022/papers/Wang_Revisiting_the_Transferability_of_Supervised_Pretraining_An_MLP_Perspective_CVPR_2022_paper.pdf">Revisiting the Transferability of Supervised Pretraining: an MLP Perspective</a> <span class="authors">— Yizhou Wang, Shixiang Tang, Feng Zhu, <strong>Lei Bai</strong><sup>*</sup>, Rui Zhao, Donglian Qi, Wanli Ouyang</span></li>
-          <li><span class="venue">AAAI 2022 (CORE A*)</span> <a href="https://aaai-2022.virtualchair.net/poster_aaai11517">SepFusion: Finding Optimal Fusion Structures for Visual Sound Separation</a> <span class="authors">— Dongzhan Zhou, Xinchi Zhou, Di Hu, Hang Zhou, <strong>Lei Bai</strong>, Ziwei Liu, Wanli Ouyang</span></li>
-          <li><span class="venue">ICCV 2021 (CORE A*)</span> <a href="https://arxiv.org/pdf/2107.02960.pdf">GLiT: Neural Architecture Search for Global and Local Image Transformer</a> <span class="authors">— Boyu Chen, Peixia Li, Chuming Li, Baopu Li, <strong>Lei Bai</strong>, Chen Lin, Ming Sun, Wanli Ouyang</span></li>
-          <li><span class="venue">ICCV 2021 (CORE A*)</span> <a href="https://openaccess.thecvf.com/content/ICCV2021/papers/Wu_Graph-Based_3D_Multi-Person_Pose_Estimation_Using_Multi-View_Images_ICCV_2021_paper.pdf">Graph-Based 3D Multi-Person Pose Estimation Using Multi-View Images</a> <span class="authors">— Size Wu, Sheng Jin, Wentao Liu, <strong>Lei Bai</strong>, Chen Qian, Dong Liu, Wanli Ouyang</span></li>
-          <li><span class="venue">CVPR 2021 (CORE A*)</span> <a href="https://openaccess.thecvf.com/content/CVPR2021/papers/Tang_Mutual_CRF-GNN_for_Few-Shot_Learning_CVPR_2021_paper.pdf">Mutual CRF-GNN Network for Few-shot Learning</a> <span class="authors">— Shixiang Tang, Dapeng Chen, <strong>Lei Bai</strong>, Kaijian Liu, Yixiao Ge, Wanli Ouyang</span></li>
-          <li><span class="venue">NeurIPS 2020 (CORE A*)</span> <a href="https://arxiv.org/pdf/2007.02842.pdf">Adaptive Graph Convolutional Recurrent Network for Traffic Forecasting</a> <span class="authors">— <strong>Lei Bai</strong>, Lina Yao, Can Li, Xianzhi Wang and Can Wang</span></li>
-          <li><span class="venue">CIKM 2020 (CORE A)</span> <a href="https://arxiv.org/pdf/2009.05777.pdf">Knowledge Adaption for Demand Prediction based on Multi-task Memory Neural Network</a> <span class="authors">— Can Li, <strong>Lei Bai</strong>, Wei Liu, Lina Yao and Travis S Waller</span></li>
-          <li><span class="venue">KDD 2020 (CORE A*)</span> <a href="https://arxiv.org/abs/2007.06831">Spectrum-Guided Adversarial Disparity Learning</a> <span class="authors">— Zhe Liu, Lina Yao, <strong>Lei Bai</strong>, Xianzhi Wang and Can Wang</span></li>
-          <li><span class="venue">IMWUT &amp; Ubicomp 2020 (CORE A*)</span> <a href="https://dl.acm.org/doi/abs/10.1145/3397323">Adversarial Multi-view Networks for Activity Recognition</a> <span class="authors">— <strong>Lei Bai</strong>, Lina Yao, Xianzhi Wang, Salil S. Kanhere, Bin Guo, Zhiwen Yu</span></li>
-          <li><span class="venue">IJCNN 2020 (CORE A)</span> Are You a Risk Taker? Adversarial Learning of Asymmetric Cross-Domain Alignment for Risk Tolerance Prediction <span class="authors">— Zhe Liu, Lina Yao, Xianzhi Wang, <strong>Lei Bai</strong>, Jake An</span></li>
-          <li><span class="venue">PAKDD 2020 (CORE A)</span> <a href="https://link.springer.com/chapter/10.1007/978-3-030-47426-3_50">Prototype Similarity Learning for Activity Recognition</a> <span class="authors">— <strong>Lei Bai</strong>, Lina Yao, Xianzhi Wang, Salil S. Kanhere, Yang Xiao</span></li>
-          <li><span class="venue">PAKDD 2020 (CORE A)</span> <a href="https://link.springer.com/chapter/10.1007/978-3-030-47426-3_42">Mobility Irregularity Detection with Smart Transit Card Data</a> <span class="authors">— Xuesong Wang, Lina Yao, Wei Liu, Can Li, <strong>Lei Bai</strong>, Travis Waller</span></li>
-          <li><span class="venue">ICONIP 2019 (CORE A)</span> <a href="https://link.springer.com/chapter/10.1007/978-3-030-36808-1_53">Passenger Demographic Attributes Prediction for Human-centered Public Transport</a> <span class="authors">— Can Li, <strong>Lei Bai</strong>, Wei Liu, Lina Yao, Travis Waller</span></li>
-          <li><span class="venue">IJCAI 2019 (CORE A*)</span> <a href="https://www.ijcai.org/proceedings/2019/0274.pdf">STG2Seq: Spatial-temporal Graph to Sequence Model for Multi-step Passenger Demand Forecasting</a> <span class="authors">— <strong>Lei Bai</strong>, Lina Yao, Salil S. Kanhere, Xianzhi Wang, Michael Sheng</span></li>
-          <li><span class="venue">CIKM 2019 (CORE A)</span> <a href="https://dl.acm.org/citation.cfm?id=3358097">Spatio-Temporal Graph Convolutional and Recurrent Networks for Citywide Passenger Demand Prediction</a> <span class="authors">— <strong>Lei Bai</strong>, Lina Yao, Salil S. Kanhere, Xianzhi Wang, Wei Liu</span></li>
-          <li><span class="venue">PAKDD 2019 (CORE A)</span> <a href="https://link.springer.com/chapter/10.1007/978-3-030-16145-3_3">Passenger Demand Forecasting with Multi-Task Convolutional Recurrent Neural Networks</a> <span class="authors">— <strong>Lei Bai</strong>, Lina Yao, Salil S. Kanhere, Zheng Yang, Jing Chu &amp; X. Wang</span></li>
-          <li><span class="venue">LCN 2018 (CORE A)</span> <a href="https://arxiv.org/pdf/1812.09882.pdf">Automatic Device Classification from Network Traffic Streams of Internet of Things</a> <span class="authors">— <strong>Lei Bai</strong>, Lina Yao, Salil S. Kanhere, Xianzhi Wang, Zheng Yang</span></li>
-        </ul>
-
-        <h3 id="journal-papers">Journal Papers</h3>
-        <ul class="papers">
-          <li><span class="venue">Communications Earth &amp; Environment 2025</span> <a href="https://arxiv.org/abs/2304.02948">The operational medium-range deterministic weather forecasting can be extended beyond a 10-day lead time</a> <span class="authors">— Kang Chen<sup>+</sup>, Tao Han, Junchao Gong, <strong>Lei Bai</strong><sup>*</sup>, Fenghua Ling, Jing-Jia Luo, Xi Chen, Leiming Ma, Tianning Zhang, Rui Su, Yuanzheng Ci, Bin Li, Xiaokang Yang, Wanli Ouyang</span></li>
-          <li><span class="venue">arXiv 2023</span> <a href="https://arxiv.org/abs/2312.01697">Hulk: A Universal Knowledge Translator for Human-Centric Tasks</a> <span class="authors">— Yizhou Wang, Yixuan Wu, Shixiang Tang, Weizhen He, Xun Guo, Feng Zhu, <strong>Lei Bai</strong>, Rui Zhao, Jian Wu, Tong He, Wanli Ouyang</span></li>
-          <li><span class="venue">npj Climate and Atmospheric Science 2024</span> Diffusion Model-based Probabilistic Downscaling for Long-term East Asian Climate Reconstruction <span class="authors">— Fenghua Ling, Zeyu Lu, Jing-Jia Luo<sup>*</sup>, <strong>Lei Bai</strong><sup>*</sup>, Swadhin K. Behera, Dachao Jin, Baoxiang Pan, Huidong Jiang, and Toshio Yamagata</span></li>
-          <li><span class="venue">Artificial Intelligence In Medicine 2024</span> Improving Multiple Sclerosis Lesion Segmentation Across Clinical Sites: A Federated Learning Approach with Noise-Resilient Training <span class="authors">— <strong>Lei Bai</strong><sup>+</sup>, Dongang Wang<sup>+</sup>, Michael Barnett, Mariano Cabezas, Weidong Cai, Fernando Calamante, Kain Kyle, Dongnan Liu, Linda Ly, Aria Nguyen, Chun-Chien Shieh, Ryan Sullivan, Hengrui Wang, Geng Zhan, Wanli Ouyang</span></li>
-          <li><span class="venue">IEEE Transactions on Intelligent Transportation Systems 2024</span> Adaptive and Interactive Multi-level Spatio-Temporal Network for Traffic Forecasting <span class="authors">— Yudong Zhang, <strong>Lei Bai</strong><sup>*</sup>, Yang Wang<sup>*</sup></span></li>
-          <li><span class="venue">Advances in Atmospheric Sciences 2024</span> ResoNet: Robust and Explainable ENSO Forecasts with Hybrid Convolution and Transformer Networks <span class="authors">— Pumeng Lyu<sup>+</sup>, Tao Tang<sup>+</sup>, Fenghua Ling, Jing-Jia Luo<sup>*</sup>, Niklas Boers, Wanli Ouyang, <strong>Lei Bai</strong><sup>*</sup></span></li>
-          <li><span class="venue">Advances in Atmospheric Sciences 2024</span> Improving Seasonal Forecast of Summer Precipitation in Southeastern China using CycleGAN Deep Learning Bias Correction <span class="authors">— Song Yang, Fenghua Ling, Jingjia Luo<sup>*</sup>, <strong>Lei Bai</strong><sup>*</sup></span></li>
-          <li><span class="venue">Nature Machine Intelligence 2024</span> Gpip: Geometry-enhanced pre-training on interatomic potentials <span class="authors">— Taoyong Cui, Chenyu Tang, Mao Su, Shufei Zhang, Yuqiang Li, <strong>Lei Bai</strong>, Yuhan Dong, Xingao Gong, Wanli Ouyang</span></li>
-          <li><span class="venue">IEEE Transactions on Intelligent Transportation Systems 2024</span> A General Scenario-Agnostic Reinforcement Learning for Traffic Signal Control <span class="authors">— Haoyuan Jiang, Ziyue Li, <strong>Lei Bai</strong>, Rui Zhao</span></li>
-          <li><span class="venue">IJCV 2023</span> Towards Frame Rate Agnostic Multi-Object Tracking <span class="authors">— Weitao Feng, <strong>Lei Bai</strong><sup>*</sup>, Yongqiang Yao, Fengwei Yu, Wanli Ouyang</span></li>
-          <li><span class="venue">IEEE Transactions on Vehicular Technology 2023</span> Latent Gaussian Processes based Graph Learning for Urban Traffic Prediction <span class="authors">— Xu Wang, Pengkun Wang, Binwu Wang, Yudong Zhang, Zhengyang Zhou, <strong>Lei Bai</strong>, Yang Wang</span></li>
-          <li><span class="venue">Frontiers in Neuroscience 2023</span> Multiple sclerosis lesion segmentation: revisiting weighting mechanisms for federated learning <span class="authors">— Dongnan Liu, Mariano Cabezas, Dongang Wang, Zihao Tang, <strong>Lei Bai</strong>, Geng Zhan, Yuling Luo, Kain Kyle, Linda Ly, James Yu, Chun-Chien Shieh, Aria Nguyen, Ettikan Kandasamy Karuppiah, Ryan Sullivan, Fernando Calamante, Michael Barnett, Wanli Ouyang, Weidong Cai, Chenyu Wang</span></li>
-          <li><span class="venue">IEEE Transactions on Industrial Informatics 2023</span> Self-Supervised Feature Learning for Appliance Recognition in Non-Intrusive Load Monitoring <span class="authors">— Yinyan Liu, <strong>Lei Bai</strong>, Jin Ma, Wei Wang, Wanli Ouyang</span></li>
-          <li><span class="venue">The Journal of Physical Chemistry Letters 2023</span> Atomic Positional Embedding-Based Transformer Model for Predicting the Density of States of Crystalline Materials <span class="authors">— Yaning Cui, Kang Chen, Lingyao Zhang, Haotian Wang, <strong>Lei Bai</strong>, David Elliston, Wei Ren</span></li>
-          <li><span class="venue">TMM 2023</span> Unified Relation Learning with Similarity- and Quality-Guided Attention for Joint Detection and Tracking <span class="authors">— Weitao Feng, <strong>Lei Bai</strong><sup>*</sup>, Yongqiang Yao, Weihao Gan, Wei Wu, Wanli Ouyang</span></li>
-          <li><span class="venue">TPAMI 2023</span> Towards Trajectory Forecasting from Detection <span class="authors">— Pu Zhang, <strong>Lei Bai</strong>, Yuning Wang, Jianwu Fang, Jianru Xue, Nanning Zheng, Wanli Ouyang</span></li>
-          <li><span class="venue">IEEE Transactions on Intelligent Transportation Systems 2023</span> Knowledge Expansion and Consolidation for Continual Traffic Prediction with Expanding Graphs <span class="authors">— Binwu Wang, Jiahao Shi, Yudong Zhang, Pengkun Wang, <strong>Lei Bai</strong><sup>*</sup>, Yang Wang<sup>*</sup></span></li>
-          <li><span class="venue">Atmospheric and Oceanic Science Letters 2023</span> Wave forecast in the Atlantic Ocean using a double-stage ConvLSTM network <span class="authors">— Lin Ouyang, Fenghua Ling, Yue Li, <strong>Lei Bai</strong>, Jingjia Luo</span></li>
-          <li><span class="venue">Transportmetrica B: Transport Dynamics 2023</span> <a href="https://doi.org/10.1080/21680566.2023.2179461">A Bibliometric Analysis and Review on Reinforcement Learning for Transportation Applications</a> <span class="authors">— Can Li, <strong>Lei Bai</strong>, Wei Liu, Lina Yao, S Travis Waller</span></li>
-          <li><span class="venue">Nature Communications 2022</span> Multi-task Machine Learning Improves Multi-Seasonal Prediction of the Indian Ocean Dipole <span class="authors">— Fenghua Ling, Jingjia Luo, Yue Li, Tao Tang, <strong>Lei Bai</strong>, Wanli Ouyang, and Toshio Yamagata</span></li>
-          <li><span class="venue">TCSVT 2022</span> SiamSampler: Video-Guided Sampling for Siamese Visual Tracking <span class="authors">— Peixia Li, Boyu Chen, <strong>Lei Bai</strong><sup>*</sup>, Lei Qiao, Bo Li, Wanli Ouyang</span></li>
-          <li><span class="venue">TDSC 2022</span> Cure-GNN: A Robust Curvature-Enhanced Graph Neural Network against Adversarial Attacks <span class="authors">— Yang Xiao, Zhuolin Xing, Alex Liu, <strong>Lei Bai</strong>, Qingqi Pei, Lina Yao</span></li>
-          <li><span class="venue">TIP 2022</span> Action Recognition with Motion Diversification and Dynamic Selection <span class="authors">— Peiqin Zhuang, Yu Guo, Zhipeng Yu, Luping Zhou, <strong>Lei Bai</strong><sup>*</sup>, Ding Liang, Zhiyong Wang, Wanli Ouyang</span></li>
-          <li><span class="venue">TPAMI 2022</span> Online Metro Origin-Destination Prediction via Heterogeneous Information Aggregation <span class="authors">— Lingbo Liu, Yuying Zhu, Guanbin Li, Ziyi Wu, <strong>Lei Bai</strong>, Liang Lin</span></li>
-          <li><span class="venue">KBS 2022</span> Face to Purchase: Predicting Consumer Choices with Structured Facial and Behavioral Traits Embedding <span class="authors">— Zhe Liu, Xianzhi Wang, Lina Yao, Jake An, <strong>Lei Bai</strong>, Ee-Peng Lim</span></li>
-          <li><span class="venue">Transportation Research Part C 2021</span> A Multi-Task Memory Network with Knowledge Adaptation for Multimodal Demand Forecasting <span class="authors">— Can Li, <strong>Lei Bai</strong>, Wei Liu, Lina Yao, Travis Waller</span></li>
-          <li><span class="venue">TCSVT 2021</span> Temporal-Channel Transformer for 3D Lidar-Based Video Object Detection for Autonomous Driving <span class="authors">— Zhenxun Yuan, Xiao Song, <strong>Lei Bai</strong><sup>*</sup>, Zhe Wang, Wanli Ouyang</span></li>
-          <li><span class="venue">FGCS 2021</span> Deep Spatial-Temporal Sequence Modeling for Multi-Step Passenger Demand Prediction <span class="authors">— <strong>Lei Bai</strong>, Lina Yao, Xianzhi Wang, Can Li, Xiang Zhang</span></li>
-          <li><span class="venue">TITS 2021</span> Graph Neural Network for Robust Public Transit Demand Prediction <span class="authors">— Can Li, <strong>Lei Bai</strong>, Wei Liu, Lina Yao, Travis Waller</span></li>
-          <li><span class="venue">Transportation Research Part C 2020</span> Urban Mobility Analytics: A Deep Temporal-Spatial Product Neural Network for Demographics Prediction <span class="authors">— Can Li, <strong>Lei Bai</strong>, Wei Liu, Lina Yao, Travis Waller</span></li>
-          <li><span class="venue">Journal of Network and Computer Applications 2020</span> An Enhanced Probabilistic Fairness-Aware Group Recommendation by Incorporating Social Activeness <span class="authors">— Yang Xiao, Qingqi Pei, Lina Yao, Shui Yu, <strong>Lei Bai</strong>, Xianzhi Wang</span></li>
-        </ul>
-      </section>
-
-      <section id="honors-and-awards">
-        <h2><span aria-hidden="true">🏆</span> Honors and Awards</h2>
-        <ul>
-          <li>IEEE Circuits and Systems for Video Technology (CSVT) Transactions Best Paper Award, 2024</li>
-          <li>World Artificial Intelligence Conference (WAIC) Yunfan Award, 2022</li>
-          <li>Dean’s Award for Outstanding PhD Theses, 2021</li>
-          <li>UNSW Engineering Excellence Award (Outstanding HDR Student category), 2020</li>
-          <li>Google PhD Fellowship, 2020</li>
-          <li>IJCAI 2019 Travel Grant, 2019</li>
-          <li>ICL-TUM Global Fellows Programme, 2019 (the only representative from the UNSW Engineering Faculty)</li>
-          <li>UNSW Postgraduate Research Student Support (PRSS) Scholarship, 2019</li>
-          <li>PAKDD/MCEA Travel Grant, 2019</li>
-          <li>Tuition Fee Scholarship, University of New South Wales, from 2017 to 2021</li>
-          <li>Excellent Postgraduate Student, Xidian University, 2017</li>
-          <li>The Second-Class University Scholarship, Xidian University, 2016</li>
-          <li>The First Award, China Information Security Technology Innovation and Entrepreneurship Competition, 2015</li>
-          <li>The First-Class University Scholarship, Xidian University, 2014</li>
-        </ul>
-      </section>
-
-      <section id="services">
-        <h2><span aria-hidden="true">🤝</span> Professional Services</h2>
-        <h3>Journal Editorships</h3>
-        <ul>
-          <li>Associate Editor, Pattern Recognition</li>
-          <li>Associate Editor, IEEE Open Journal of the Computer Society</li>
-          <li>Guest Editor, <a href="https://www.frontiersin.org/research-topics/43272/neuroscience-inspired-visual-sensing-and-understanding">Special Issue on Neuroscience inspired visual sensing and understanding, Frontiers in Neuroscience</a>. Qingbo Wu, King Ngi Ngan, Lei Bai, Weisi Lin, 2022</li>
-        </ul>
-        <h3>Organizing Committee</h3>
-        <ul>
-          <li>Area Chair, NeurIPS 2025</li>
-          <li>Area Chair, Chinese Conference on Pattern Recognition and Computer Vision, 2024.</li>
-          <li>Area Chair, Chinese Conference on Pattern Recognition and Computer Vision, 2023.</li>
-          <li>Workshop Organizer, <a href="http://valser.org/2023/#/workshopde?id=15">AI for Science Workshop</a> (in Chinese) at VALSE 2023</li>
-          <li>Web Chair, <a href="https://dictaconference.org/dicta2022/index.html">The International Conference on Digital Image Computing: Techniques and Applications (DICTA)</a>, 2022</li>
-        </ul>
-        <h3>Conference Program Committees and Reviewing</h3>
-        <ul>
-          <li>Reviewer, ICML 2024</li>
-          <li>Reviewer, ECCV 2024</li>
-          <li>Reviewer, CVPR 2024</li>
-          <li>Reviewer, IJCAI 2024</li>
-          <li>Reviewer, Thirty-seventh Conference on Neural Information Processing Systems (NeurIPS), 2023</li>
-          <li>PC Member, SIGKDD 2023</li>
-          <li>Reviewer, The Conference on Computer Vision and Pattern Recognition (CVPR), 2023</li>
-          <li>PC Member, The 37th AAAI Conference on Artificial Intelligence (AAAI-23)</li>
-          <li>Reviewer, The Eleventh International Conference on Learning Representations (ICLR), 2023</li>
-          <li>Reviewer, Thirty-Sixth Conference on Neural Information Processing Systems (NeurIPS), 2022</li>
-          <li>Reviewer, European Conference on Computer Vision, 2022</li>
-          <li>PC Member, SIGKDD 2022</li>
-          <li>Reviewer, International Conference on Machine Learning (ICML), 2022</li>
-          <li>PC Member, International Joint Conference on Artificial Intelligence (IJCAI-ECAI 2022)</li>
-          <li>Reviewer, The Conference on Computer Vision and Pattern Recognition (CVPR), 2022</li>
-          <li>Reviewer, The Tenth International Conference on Learning Representations (ICLR), 2022</li>
-          <li>PC Member, The ACM Web Conference (WWW), The First Workshop on Graph Learning, 2022</li>
-          <li>Reviewer, Thirty-fifth Conference on Neural Information Processing Systems (NeurIPS), 2021</li>
-          <li>Reviewer, International Conference on Computer Vision (ICCV), 2021</li>
-          <li>Reviewer, The Conference on Computer Vision and Pattern Recognition (CVPR), 2021</li>
-          <li>PC Member, International Joint Conference on Artificial Intelligence (IJCAI-21)</li>
-          <li>PC Member, The 35th AAAI Conference on Artificial Intelligence (AAAI-21)</li>
-          <li>Subreviewer, CIKM 2020</li>
-          <li>Subreviewer, KDD 2020</li>
-          <li>Subreviewer, International Conference on Mobility, Sensing and Networking (MSN), 2020</li>
-          <li>Reviewer, Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies (Ubicomp), 2019</li>
-          <li>Subreviewer, IEEE International Conference on Data Mining (ICDM), 2019</li>
-          <li>Subreviewer, the 28th ACM International Conference on Information and Knowledge Management (CIKM), 2019</li>
-          <li>Subreviewer, ACM MULTIMEDIA (MM), 2019</li>
-          <li>Subreviewer, International Joint Conference on Artificial Intelligence (IJCAI), 2019</li>
-          <li>Reviewer, the 20th IEEE International Symposium on A World of Wireless, Mobile and Multimedia Networks (WoWMoM), 2019</li>
-          <li>Subreviewer, the 23rd Pacific-Asia Conference on Knowledge Discovery and Data Mining (PAKDD), 2018</li>
-          <li>Subreviewer, the 24th International Conference on Database Systems for Advanced Applications (DASFAA), 2018</li>
-          <li>Reviewer, ACM/IEEE Conference on Internet of Things Design and Implementation, 2018</li>
-        </ul>
-        <h3>Journal Reviewing</h3>
-        <ul>
-          <li>Climate Dynamics</li>
-          <li>Transactions on Machine Learning Research (TMLR)</li>
-          <li>IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)</li>
-          <li>IEEE Transactions on Image Processing (TIP)</li>
-          <li>IEEE Transactions on Multimedia (TMM)</li>
-          <li>IEEE Transactions on Neural Networks and Learning Systems (TNNLS)</li>
-          <li>IEEE Transactions on Cybernetics (TCYB)</li>
-          <li>Transportation Research Part C</li>
-          <li>ACM Transactions on Multimedia, Computing, Communications, and Applications (TOMM)</li>
-          <li>ACM Transactions on Sensor Networks (TOSN)</li>
-          <li>Neurocomputing</li>
-          <li>Expert Systems With Applications</li>
-          <li>Knowledge-Based Systems (KBS)</li>
-          <li>Future Generation Computer Systems</li>
-          <li>IEEE Intelligent Systems</li>
-          <li>Journal of Spatial Science</li>
-          <li>Artificial Intelligence in Medicine</li>
-          <li>Knowledge and Information Systems (KAIS)</li>
-        </ul>
-      </section>
-
-      <section id="invited-talks">
-        <h2><span aria-hidden="true">🎤</span> Invited Talks</h2>
-        <h3>In English</h3>
-        <ul>
-          <li>Invited Talk by David John Gagne, MILES Group Meeting at National Center for Atmospheric Research, March 2024</li>
-          <li>Invited Talk by Niklas Bores, Workshop on AI for Weather and Climate Modelling, March 2024</li>
-          <li>Keynote Speaker, The ESCAP/WMO Typhoon Committee, the 18th Integrated Workshop conjoint with the 4th Training and Research Coordination Group, Dec 2023</li>
-          <li>Invited Speaker, Large-scale deep learning for the Earth system, Sept 2023</li>
-        </ul>
-        <h3>In Chinese</h3>
-        <ul lang="zh-CN">
-          <li>Hongkong-Shanghai AI Forum, 2024年4月</li>
-          <li>2024全球开发者先锋大会, 2024年3月</li>
-          <li>同济大学交通运输工程学院（邀请人：马万经教授）, 2024年3月</li>
-          <li>2023年全国卫星数据同化研讨会暨首届国产卫星数据同化应用研讨会, 2023年10月</li>
-          <li>复旦大学计算机学院（邀请人：陈阳教授）, 2023年6月</li>
-          <li>中国气象局人工智能气象应用发展研讨会, 2023年5月</li>
-          <li>中国气象服务协会年会2022-2023年会, 2023年4月</li>
-        </ul>
-      </section>
-
-      <section id="media">
-        <h2><span aria-hidden="true">📰</span> Media</h2>
-        <ul lang="zh-CN">
-          <li>AI科学家眼里的青少年AI教育，中国信息技术教育，2024年第10期</li>
-          <li>风乌大模型实现10公里级气象预报，新华网，2023年3月4日</li>
-          <li>科学智算（AI4S）：交叉与赋能，中国计算机学会通讯，2024年2月第2期</li>
-          <li>AI会让科学家失业吗？中国新闻周刊，2023年5月15日总第1091期</li>
-        </ul>
       </section>
 
       <footer>

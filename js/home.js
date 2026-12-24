@@ -1,8 +1,6 @@
 const nav = document.querySelector("header nav");
 const menu = nav.querySelector("button");
-const links = [...nav.querySelectorAll("#sections a")];
-const sections = links.map(link => document.querySelector(link.hash));
-const compact = window.matchMedia("(max-width: 960px)");
+const compact = window.matchMedia("(max-width: 1040px)");
 
 function closeMenu() {
   menu.setAttribute("aria-expanded", "false");
@@ -31,41 +29,26 @@ document.addEventListener("keydown", event => {
 compact.addEventListener("change", adaptMenu);
 adaptMenu();
 
-// Keep links to the former resume sections working.
-const legacy = new Map([
-  ["#About", "about-me"], ["#Publications", "publications"],
-  ["#Services", "services"], ["#Awards", "honors-and-awards"],
-  ["#Teaching", "media"], ["#Invited%20Talks", "invited-talks"]
-]);
-function resolveAnchor() {
-  const id = legacy.get(location.hash);
-  if (id) {
-    history.replaceState(null, "", "#" + id);
-    document.getElementById(id).scrollIntoView();
+// Keep bookmarks from both earlier versions of the single-page site working.
+if (document.getElementById("about-me")) {
+  const moved = new Map([
+    ["#about", "#about-me"],
+    ["#publications", "publications.html"],
+    ["#preprints", "publications.html#preprints"],
+    ["#conference-papers", "publications.html#conference-papers"],
+    ["#journal-papers", "publications.html#journal-papers"],
+    ["#honors-and-awards", "honors-and-awards.html"],
+    ["#awards", "honors-and-awards.html"],
+    ["#services", "professional-activities.html#services"],
+    ["#invited-talks", "professional-activities.html#invited-talks"],
+    ["#invited%20talks", "professional-activities.html#invited-talks"],
+    ["#media", "media.html"],
+    ["#teaching", "media.html"]
+  ]);
+  function resolveAnchor() {
+    const destination = moved.get(location.hash.toLowerCase());
+    if (destination) location.replace(destination);
   }
+  window.addEventListener("hashchange", resolveAnchor);
+  resolveAnchor();
 }
-window.addEventListener("hashchange", resolveAnchor);
-resolveAnchor();
-
-let active;
-function highlightSection() {
-  const threshold = nav.offsetHeight + 24;
-  const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-  let index = sections.reduce((current, section, i) =>
-    section.getBoundingClientRect().top <= threshold ? i : current, 0);
-  // Short sections at the bottom can share the same scroll position.
-  if (atEnd) {
-    const target = links.findIndex(link => link.hash === location.hash);
-    index = target >= index ? target : links.length - 1;
-  }
-  if (active === links[index]) return;
-  active?.removeAttribute("aria-current");
-  active = links[index];
-  active.setAttribute("aria-current", "location");
-}
-window.addEventListener("scroll", highlightSection, { passive: true });
-window.addEventListener("resize", highlightSection);
-window.addEventListener("load", highlightSection);
-window.addEventListener("hashchange", highlightSection);
-document.querySelector("#news details").addEventListener("toggle", highlightSection);
-highlightSection();

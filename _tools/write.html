@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>写博客 · Lei Bai</title>
+  <link rel="stylesheet" href="write.css">
+  <script defer src="marked.umd.js"></script>
+  <script defer src="write.js"></script>
+</head>
+<body>
+  <form>
+    <header>
+      <img src="../img/profile.webp" width="40" height="40" alt="">
+      <h1>写博客</h1>
+      <button type="button" id="new">新建</button>
+      <button type="button" id="open">打开文章</button>
+      <input id="file" hidden type="file" accept=".md,.markdown">
+      <button type="submit">保存 Markdown</button>
+    </header>
+    <main>
+      <section>
+        <input required id="title" aria-label="文章标题" placeholder="文章标题" autocomplete="off">
+        <div class="row">
+          <label>日期<input id="date" type="date" required></label>
+          <label>网址短名<input id="slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="例如 ai-for-science" title="小写英文字母、数字，可用短横线分隔"></label>
+          <label>语言<select id="lang"><option value="zh-CN">中文</option><option value="en">English</option></select></label>
+        </div>
+        <label>标签<input id="tags" placeholder="可选，用逗号分隔"></label>
+        <label>摘要<input id="description" placeholder="留空时，列表自动显示正文开头"></label>
+        <label class="editor">正文 · Markdown<textarea id="body" required placeholder="从这里开始写作。支持 ## 小标题、**加粗**、链接、列表和代码块。"></textarea></label>
+      </section>
+      <section class="preview">
+        <h2>实时预览</h2>
+        <iframe title="文章预览" sandbox=""></iframe>
+      </section>
+    </main>
+    <footer>
+      <div id="status" role="status"></div>
+      <span>保存到仓库的 <code>_posts/</code>，提交并推送后才会发布。</span>
+    </footer>
+  </form>
+</body>
+</html>
