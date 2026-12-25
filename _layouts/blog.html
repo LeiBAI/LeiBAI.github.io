@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ page.title | escape }} | {{ site.title | escape }}</title>
+  <title>{{ page.title | default: page.name | escape }} | {{ site.title | escape }}</title>
   <meta name="author" content="Lei Bai">
-  <meta name="description" content="{{ page.description | default: page.excerpt | strip_html | strip_newlines | truncate: 160 | escape }}">
-  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta name="description" content="{{ page.description | default: content | strip_html | strip_newlines | truncate: 160 | escape }}">
+  <meta property="og:title" content="{{ page.title | default: page.name | escape }}">
   <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
   <link rel="icon" href="{{ site.baseurl }}/img/profile.webp?v=a448b165">
   <link rel="stylesheet" href="{{ site.baseurl }}/vendor/fontawesome-free/css/all.min.css">
@@ -42,10 +42,8 @@
         <li><i class="fas fa-map-marker-alt fa-fw" aria-hidden="true"></i> Shanghai, China</li>
         <li><a href="https://www.shlab.org.cn/"><i class="fas fa-university fa-fw" aria-hidden="true"></i> Shanghai AI Laboratory</a></li>
         <li><a href="mailto:baisanshi@gmail.com" title="Email"><i class="fas fa-envelope fa-fw" aria-hidden="true"></i> <span>Email</span></a></li>
-        <li><a href="https://scholar.google.com.au/citations?user=sakOO04AAAAJ&amp;hl=en" title="Google Scholar"><i class="fas fa-graduation-cap fa-fw" aria-hidden="true"></i> <span>Google Scholar</span></a></li>
         <li><a href="https://github.com/LeiBAI" title="GitHub"><i class="fab fa-github fa-fw" aria-hidden="true"></i> <span>GitHub</span></a></li>
         <li><a href="https://www.linkedin.com/in/lei-bai-641370153/" title="LinkedIn"><i class="fab fa-linkedin fa-fw" aria-hidden="true"></i> <span>LinkedIn</span></a></li>
-        <li><a href="https://www.researchgate.net/profile/Lei_Bai8" title="ResearchGate"><i class="fab fa-researchgate fa-fw" aria-hidden="true"></i> <span>ResearchGate</span></a></li>
       </ul>
       <div class="visits" data-visits role="status">Visitors · Views</div>
     </aside>

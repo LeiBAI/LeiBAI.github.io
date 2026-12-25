@@ -5,7 +5,7 @@ const fields = ["title", "date", "slug", "lang", "tags", "description", "body"];
 const draftKey = "leibai.local-draft.v1";
 const statusText = message => byId("status").textContent = message;
 const values = () => Object.fromEntries(fields.map(id => [id, byId(id).value]));
-const filename = data => data.date + "-" + data.slug + ".md";
+const filename = data => data.date + (data.slug ? "-" + data.slug : "") + ".md";
 const today = () => new Intl.DateTimeFormat("sv-SE", {timeZone: "Asia/Shanghai"}).format(new Date());
 let dirty = false;
 let timer;
@@ -85,14 +85,15 @@ byId("file").onchange = async event => {
   if (!file || !canReplace()) return;
   try {
     // Accept only this editor's format so unfamiliar YAML fields aren't lost on save.
-    const match = file.name.match(/^(\d{4}-\d{2}-\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)\.md$/);
+    const match = file.name.match(/^(\d{4}-\d{2}-\d{2})(?:-([a-z0-9]+(?:-[a-z0-9]+)*))?\.md$/);
     const text = (await file.text()).replace(/\r\n/g, "\n");
-    const parts = text.match(/^---\ntitle: (.+)\nlang: (.+)\ntags: (.+)\ndescription: (.+)\n---\n([\s\S]*)$/);
+    const parts = text.match(/^---\ntitle: (.+)\nlang: (.+)\ntags: (.+)\ndescription:[ \t]*(.*)\n---\n([\s\S]*)$/);
     if (!match || !parts) throw new Error();
     const [, date, slug] = match;
     const [, title, lang, tags, description, body] = parts;
-    load({ date, slug, title: JSON.parse(title), lang: JSON.parse(lang),
-      tags: JSON.parse(tags).join(", "), description: JSON.parse(description) || "", body: body.trimEnd() });
+    const field = value => value.startsWith('"') ? JSON.parse(value) : value;
+    load({ date, slug, title: field(title), lang: field(lang),
+      tags: JSON.parse(tags).join(", "), description: description === "null" ? "" : field(description), body: body.trimEnd() });
     remember();
     dirty = false;
   } catch {
@@ -112,19 +113,19 @@ form.onsubmit = async event => {
   const name = filename(data);
   try {
     if (window.showSaveFilePicker) {
-      const handle = await window.showSaveFilePicker({id: "posts", suggestedName: name});
+      const handle = await window.showSaveFilePicker({id: "blog", suggestedName: name});
       if (handle.name !== name) return statusText("请使用生成的文件名 " + name + "，否则博客无法正确识别文章。");
       const writer = await handle.createWritable();
       await writer.write(blob);
       await writer.close();
-      statusText("已保存 " + name);
+      statusText("已保存 " + name + "。请确认文件位于 blog/。");
     } else {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = name;
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 30000);
-      statusText("请把下载的 " + name + " 放入 _posts/。");
+      statusText("请把下载的 " + name + " 放入 blog/。");
     }
     dirty = false;
   } catch (error) {

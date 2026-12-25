@@ -53,11 +53,12 @@
         <ol class="posts"></ol>
       </div>
       <div class="local-tools" lang="zh-CN">
-        <span>本地预览</span>
+        <span id="sync" role="status">本地预览</span>
         <a href="../_tools/write.html">写博客</a>
         <button type="button" id="choose">选择 Markdown 预览</button>
         <input hidden type="file" multiple accept=".md,.markdown" id="files">
       </div>
+      <p class="intro" id="hint" lang="zh-CN">双击仓库中的 <code>_tools/refresh.command</code>，自动读取 blog/ 并跟随文件更新。</p>
       <footer>
         <a href="../index.html">← Homepage</a>
         <a href="#page-top">Back to top ↑</a>

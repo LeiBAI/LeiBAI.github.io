@@ -1,41 +1,39 @@
 # Lei Bai 的个人主页
 
-GitHub Pages 从 master 分支根目录构建网站。首页为静态 HTML，博客由 Jekyll 生成。博客入口是 `/blog/`。
+网站通过 GitHub Pages 从 master 分支根目录构建。所有博客文章只维护在 blog/ 目录中。
 
-## 双击首页预览
+## 写作与预览
 
-直接打开 `index.html`，点击导航里的 Blog 即可阅读本地文章，不需要启动服务器。文章列表下方有「写博客」和「选择 Markdown 预览」两个入口。选择的文件只在当前页面加载，不会自动发布。
+1. 在 Finder 中双击 [_tools/refresh.command](_tools/refresh.command)。它用 Python 3 启动仅限本机的预览并打开博客。预览期间保留终端窗口，结束时按 Ctrl+C。
+2. 在 blog/ 里新建或修改 Markdown，也可点击预览页的「写博客」。保存到 blog/，浏览器下载的文件需移到该目录。直接打开 [_tools/write.html](_tools/write.html) 也可以写作。
+3. 预览页自动跟随文章增删改。双击 HTML 受浏览器本地目录权限限制，可点「选择 Markdown 预览」临时读取文件。自动同步请使用第一步的入口。
+4. 把要公开的文章及图片提交并推送到 master。GitHub Pages 会自动构建 [博客列表](http://leibai.site/blog/) 和文章页。无需维护文章清单、运行缓存生成脚本或提交构建产物。
 
-新增、修改或删除文章后，双击 [_tools/refresh.command](_tools/refresh.command) 并刷新博客页。它用 Python 3 读取 `blog/` 和 `_posts/` 中的 `YYYY-MM-DD-短名.md`，生成不会加入 Git 的本地预览文件。同名文章优先使用 `_posts/` 版本。只需临时预览时也可直接用「选择 Markdown 预览」。
+## 文件格式
 
-`blog/` 中的测试 Markdown 仅供本地预览。GitHub Pages 使用 `blog/archive.html` 生成正式列表，只发布 `_posts/` 中的文章。正式构建会排除本地预览页、离线索引和写作工具。
+在 blog/ 顶层使用小写 .md 文件，建议命名为 2026-12-23.md 或 2026-12-23-agi.md。同日写多篇时加短名以免覆盖。列表按文件名倒序，改名会改变链接。最简单的文章可以直接从一级标题开始。
 
-## 写一篇博客
+    # 我的研究笔记
 
-1. 在 Finder 里双击 [本地写作页](_tools/write.html)，推荐用 Chrome 打开。填写标题、日期、网址短名和正文。短名可用小写英文、数字及短横线，例如 `weather-models`。
-2. 点击「保存 Markdown」，选择仓库的 `_posts/` 文件夹，保留生成的文件名。如果浏览器直接下载文件，把它移到 `_posts/`。同一天的文章请用不同短名。
-3. 如需插图，把图片放在 `img/blog/`，正文写 `![图片说明](/img/blog/example.webp)`。本地编辑器只提供近似预览，站点根路径的图片和 Jekyll 语法以实际构建为准。
-4. 把文章和新图片一起提交并推送到 master。检查 GitHub 的 Pages 构建结果。列表按日期倒序自动更新，文章地址形如 `/blog/2025/07/23/weather-models/`。改日期或短名会改变地址。
+    这里是正文。
 
-工具只在当前浏览器暂存最近一篇，清理浏览器数据可能丢失。用「打开文章」可继续编辑本工具生成的文件。请把未公开的草稿保存在仓库外或忽略的 `_drafts/` 中。提交到公开仓库的内容即使没有被网站列出也能被读取。
+也可以添加以下元数据。写作页支持重新打开这种格式的文章，其他格式可用文本编辑器修改。
 
-也可以直接用文本编辑器在 `_posts/` 下新建 `YYYY-MM-DD-短名.md`，文件示例如下。
+    ---
+    title: "我的研究笔记"
+    lang: "zh-CN"
+    tags: ["AI", "研究笔记"]
+    description: null
+    ---
+    这里是正文。
 
-```markdown
----
-title: "我的研究笔记"
-lang: "zh-CN"
-tags: ["AI", "研究笔记"]
-description: null
----
-这里是文章开头。未填写摘要时，列表使用正文开头。
+图片放在 img/blog/，在文章中使用 Markdown 图片语法 `![说明](/img/blog/example.webp)`。本地预览使用 Marked，正式页面由 Jekyll 和 kramdown 生成。两者的复杂语法渲染可能略有差异。只有本地预览显示写作工具。
 
-## 第一个小标题
+## 发布与隐私
 
-这里写正文。
-```
+本地写作页会在当前浏览器来源暂存最近一篇，关闭预览前请保存到文件。未公开的草稿留在仓库外或 Git 忽略的 _drafts/ 中。公开仓库里的文件可以直接访问。文件名中的日期仅用于展示和排序，不会延迟发布。
 
-英文文章把 `lang` 改成 `"en"`。请只发布自己信任的 Markdown 和 HTML。编辑器使用本地 Marked，发布时由 Jekyll 的 kramdown 渲染。如已安装 Jekyll，在根目录运行 `jekyll serve`，访问 `http://127.0.0.1:4000/blog/`。
+GitHub Pages 构建时排除本地 blog/index.html 和 _tools/，由 blog/archive.html 生成 /blog/index.html。文章 2026-12-23.md 对应 /blog/2026-12-23.html。即使没有文章，博客首页也能正常访问。
 
 ## 访客统计
 

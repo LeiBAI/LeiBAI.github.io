@@ -1,10 +1,10 @@
-// file:// cannot enumerate a directory. Read the optional local snapshot and
-// let the author preview freshly saved Markdown files without running Jekyll.
 (() => {
   const panel = document.getElementById("preview");
   const landing = panel.cloneNode(true);
   const files = document.getElementById("files");
   const posts = new Map();
+  const sync = document.getElementById("sync");
+  const live = location.hostname === "127.0.0.1";
 
   function element(tag, text, className) {
     const el = document.createElement(tag);
@@ -19,16 +19,19 @@
     const meta = {};
     // The editor emits one JSON-compatible YAML value per line.
     for (const line of (front?.[1] || "").split("\n")) {
-      const pair = line.match(/^(title|tags|lang|description):\s*(.*)$/);
+      const pair = line.match(/^(title|tags|lang|description|published):\s*(.*)$/);
       if (!pair) continue;
       try { meta[pair[1]] = JSON.parse(pair[2]); }
       catch { meta[pair[1]] = pair[2].replace(/^'|'$/g, ""); }
     }
     const date = name.match(/^\d{4}-\d{2}-\d{2}/)?.[0] || "";
-    const body = text.slice(front?.[0].length || 0).trim();
-    posts.set(name, { name, date, body, title: meta.title || name, lang: meta.lang || "zh-CN",
+    let body = text.slice(front?.[0].length || 0).trim();
+    if (/^false$/i.test(meta.published)) return;
+    const heading = !meta.title && body.match(/^#{1,3}[ \t]+([^\n]+)(?:\n|$)/);
+    if (heading) body = body.slice(heading[0].length).trimStart();
+    posts.set(name, { name, date, body, title: meta.title || heading?.[1] || name, lang: meta.lang || "zh-CN",
       tags: Array.isArray(meta.tags) ? meta.tags : [],
-      summary: meta.description || body.split(/\n\s*\n/)[0].slice(0, 180) });
+      summary: meta.description || body.split(/\n/)[0].slice(0, 180) });
   }
 
   function metadata(post) {
@@ -74,7 +77,7 @@
     if (!current) {
       panel.replaceChildren(...landing.cloneNode(true).childNodes);
       const list = panel.querySelector(".posts");
-      if (!ordered.length) panel.append(element("p", "选择 Markdown 文件，即可在这里预览文章。", "empty"));
+      if (!ordered.length) panel.append(element("p", "暂无文章。", "empty"));
       for (const post of ordered) {
         const item = element("li");
         item.lang = post.lang;
@@ -104,6 +107,8 @@
 
   document.getElementById("choose").onclick = () => files.click();
   files.onchange = async () => {
+    if (!files.files.length) return;
+    posts.clear();
     for (const file of files.files) add(file.name, await file.text());
     files.value = "";
     location.hash = "all";
@@ -113,12 +118,41 @@
     render();
     if (location.hash !== "#page-top") panel.scrollIntoView();
   });
-  const snapshot = document.createElement("script");
-  snapshot.src = "../_tools/posts.local.js";
-  snapshot.onload = () => {
-    for (const [name, source] of Object.entries(window.localPosts)) add(name, source);
+  // The local launcher exposes only this read-only, conditional feed.
+  // Browsers opened via file:// require an explicit file selection.
+  if (live) {
+    document.getElementById("choose").hidden = true;
+    document.getElementById("hint").hidden = true;
+    let etag;
+    let pending = false;
+    async function update() {
+      if (pending || document.hidden) return;
+      pending = true;
+      try {
+        const response = await fetch("/blog/posts.json", {
+          cache: "no-store", headers: etag ? { "If-None-Match": etag } : {}
+        });
+        if (response.status !== 304) {
+          if (!response.ok) throw new Error();
+          const articles = await response.json();
+          posts.clear();
+          for (const [name, source] of Object.entries(articles)) add(name, source);
+          render();
+          etag = response.headers.get("ETag");
+        }
+        document.getElementById("hint").hidden = true;
+        sync.textContent = "本地预览 · 自动同步中";
+      } catch {
+        sync.textContent = "同步失败，请检查预览服务和 Markdown 编码。";
+        document.getElementById("hint").hidden = false;
+      } finally {
+        pending = false;
+      }
+    }
+    update();
+    document.addEventListener("visibilitychange", update);
+    setInterval(update, 1500);
+  } else {
     render();
-  };
-  snapshot.onerror = render;
-  document.head.append(snapshot);
+  }
 })();
