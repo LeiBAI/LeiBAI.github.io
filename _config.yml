@@ -14,5 +14,3 @@ defaults:
 exclude:
   - _tools
   - README.md
-  - blog/index.html
-  - blog/*.md
