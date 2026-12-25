@@ -1,0 +1,1 @@
+{% assign articles = site.pages | where: "layout", "post" | where_exp: "p", "p.name contains '.md'" | sort: "name" | reverse %}

@@ -1,0 +1,7 @@
+<div class="meta">
+  {% assign day = include.entry.name | slice: 0, 10 %}
+  {% assign separator = day | slice: 4, 1 %}
+  {% if separator == '-' %}<time datetime="{{ day | escape }}">{{ day | escape }}</time>{% endif %}
+  {% for tag in include.entry.tags %}<span>#{{ tag | escape }}</span>{% endfor %}
+  {% if include.reads %}<span data-reads hidden></span>{% endif %}
+</div>

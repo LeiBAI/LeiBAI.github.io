@@ -1,0 +1,25 @@
+---
+layout: blog
+permalink: /blog/
+title: Blog
+lang: en
+description: Research notes and essays on AI for science.
+---
+<h1>Blog</h1>
+<p class="intro">{{ page.description }}</p>
+{% include blog-pages.html %}
+<ol class="posts">
+  {% for entry in articles %}
+  <li lang="{{ entry.lang | escape }}">
+    {% include blog-meta.html entry=entry %}
+    <h2><a href="{{ entry.url | relative_url }}">{{ entry.title | default: entry.name | escape }}</a></h2>
+    {% if entry.description %}
+      <p>{{ entry.description | escape }}</p>
+    {% else %}
+      <p>{{ entry.content | markdownify | split: "</p>" | first | strip_html | strip | truncate: 180 | escape_once }}</p>
+    {% endif %}
+  </li>
+  {% else %}
+  <li>No posts yet.</li>
+  {% endfor %}
+</ol>
